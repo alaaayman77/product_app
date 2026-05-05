@@ -6,11 +6,11 @@
 //
 
 import UIKit
+import SDWebImage
+private let reuseIdentifier = "cell"
 
-private let reuseIdentifier = "Cell"
-
-class ProductCollectionViewController: UICollectionViewController {
-
+class ProductCollectionViewController: UICollectionViewController  {
+   
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -18,7 +18,7 @@ class ProductCollectionViewController: UICollectionViewController {
         // self.clearsSelectionOnViewWillAppear = false
 
         // Register cell classes
-        self.collectionView!.register(UICollectionViewCell.self, forCellWithReuseIdentifier: reuseIdentifier)
+        
 
         // Do any additional setup after loading the view.
     }
@@ -37,23 +37,24 @@ class ProductCollectionViewController: UICollectionViewController {
 
     override func numberOfSections(in collectionView: UICollectionView) -> Int {
         // #warning Incomplete implementation, return the number of sections
-        return 0
+        return 2
     }
 
 
     override func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         // #warning Incomplete implementation, return the number of items
-        return 0
+        return 2
     }
 
     override func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
-        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: reuseIdentifier, for: indexPath)
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: reuseIdentifier, for: indexPath) as! ProductCollectionViewCell
     
         // Configure the cell
-    
+        let url = URL(string: "https://i.etsystatic.com/17622040/r/il/8af8bb/4246877879/il_570xN.4246877879_pg3h.jpg")
+        cell.productImage.sd_setImage(with:url )
         return cell
     }
-
+  
     // MARK: UICollectionViewDelegate
 
     /*
@@ -85,4 +86,24 @@ class ProductCollectionViewController: UICollectionViewController {
     }
     */
 
+}
+
+extension ProductCollectionViewController : UICollectionViewDelegateFlowLayout{
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, sizeForItemAt indexPath: IndexPath) -> CGSize {
+        let padding = 16
+        let totalSpace = padding * 3
+        let w = (Int((collectionView.frame.width)) - (totalSpace))/2
+        return CGSize(width: w, height: 500)
+    }
+
+    
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumLineSpacingForSectionAt section: Int) -> CGFloat {
+        return 16;
+    }
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, minimumInteritemSpacingForSectionAt section: Int) -> CGFloat {
+        return 16;
+    }
+    func collectionView(_ collectionView: UICollectionView, layout collectionViewLayout: UICollectionViewLayout, insetForSectionAt section: Int) -> UIEdgeInsets {
+        UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
+    }
 }

@@ -8,5 +8,7 @@
 import UIKit
 
 class ProductCollectionViewCell: UICollectionViewCell {
+    @IBOutlet weak var productImage: UIImageView!
     
+ 
 }

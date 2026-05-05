@@ -25,5 +25,9 @@ class ThirdOnBoardingViewController: UIViewController {
         // Pass the selected object to the new view controller.
     }
     */
-
+    @IBAction func exploreBtn(_ sender: Any) {
+        let pvc = storyboard?.instantiateViewController(withIdentifier: "productTableScreen") as! TableViewController
+       
+        navigationController?.pushViewController(pvc, animated: true)
+    }
 }

@@ -6,3 +6,8 @@
 //
 
 import Foundation
+class Employee  : Person{
+    override func getSalary() -> Double {
+        return salary * 10
+    }
+}

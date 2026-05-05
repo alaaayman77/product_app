@@ -6,3 +6,7 @@
 //
 
 import Foundation
+protocol AddProduct : AnyObject {
+    func addProduct(product : Product)
+}
+

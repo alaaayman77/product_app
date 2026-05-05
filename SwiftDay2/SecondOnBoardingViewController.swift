@@ -8,7 +8,6 @@
 import UIKit
 
 class SecondOnBoardingViewController: UIViewController {
-
     override func viewDidLoad() {
         super.viewDidLoad()
 
@@ -25,5 +24,6 @@ class SecondOnBoardingViewController: UIViewController {
         // Pass the selected object to the new view controller.
     }
     */
+
 
 }

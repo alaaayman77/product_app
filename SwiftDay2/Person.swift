@@ -6,3 +6,16 @@
 //
 
 import Foundation
+class Person {
+    
+    var salary : Double;
+    init(salary: Double) {
+        self.salary = salary
+    }
+    
+    func getSalary() -> Double{
+        return salary ;
+    }
+    
+  
+}
